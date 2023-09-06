@@ -1,20 +1,11 @@
 ---
-title: "Teaching experience 2"
+title: "Graduate Teaching Assistant"
 collection: teaching
-type: "Workshop"
-permalink: /teaching/2015-spring-teaching-1
-venue: "University 1, Department"
-date: 2015-01-01
-location: "City, Country"
+type: "undergraduate-level"
+# permalink: /teaching/2015-spring-teaching-1
+venue: "University of Wisconsin-Madison, Department of Computer Sciences"
+date: 2023-08-21
+location: "Madison, Wisconsin"
 ---
 
-This is a description of a teaching experience. You can use markdown like any other post.
-
-Heading 1
-======
-
-Heading 2
-======
-
-Heading 3
-======
+Teaching Assistant for CS 240 - Discrete Mathematics
