@@ -80,7 +80,11 @@ analytics:
 author:
   name: "Aaryan Patel"
   avatar: "profile.jpg"
-  bio: "Pronouns: He/Him\n PhD Student\n Department of Computer Sciences\n 1210 W Dayton Street, Office 3241"
+  bio: 
+  "Pronouns: He/Him 
+  PhD Student 
+  Department of Computer Sciences 
+  1210 W Dayton Street, Office 3241"
   location: "Madison, Wi"
   employer: "University of Wisconsin-Madison"
   # pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
