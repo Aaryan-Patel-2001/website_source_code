@@ -23,7 +23,10 @@ Outside of school, Aaryan likes to working out, running, and watching movies. Hi
 - Security 
 
 ## News 
-**September 2023** Started Ph.D. at UW Madison Computer Sciences 
-**June 2023** I attended my first academic conference - Programming language Design and Implementation and Selected as a finalist at the student research competition 
-**May 2023** I graduated from The Pennsylvania State University with B.S with Honors in Computer Science 
-**April 2023** My extended abstract has been accepted to the student research competition at PLDI'23 
+*September 2023* Started Ph.D. at UW Madison Computer Sciences 
+
+*June 2023* I attended my first academic conference - Programming language Design and Implementation and Selected as a finalist at the student research competition 
+
+*May 2023* I graduated from The Pennsylvania State University with B.S with Honors in Computer Science 
+
+*April 2023* My extended abstract has been accepted to the student research competition at PLDI'23 
