@@ -82,10 +82,8 @@ author:
   pronouns: "He/Him"
   avatar: "profile.jpg"
   bio: "PhD Student, Department of Computer Sciences"
-  office: |
-   1210 W Dayton Street, 
-   Office 3241
-  location: "Madison, Wi"
+  office: "1210 W Dayton St. # 3241"
+  location: "Madison, WI"
   employer: "UW-Madison"
   # pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   # googlescholar    : "http://yourfullgooglescholarurl.com"
