@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-Hello! I'm Aaryan, a computer science Ph.D. student at the school of [computer, information, and data sciences](https://cdis.wisc.edu/) University of Wisconsin-Madison in the [madPL](https://madpl.cs.wisc.edu/) programming languages group advised by [Tej Chajed](https://www.chajed.io/). Before coming to Madison, I did my bachelors at Penn State University in Computer science with honors in computer science, advised by [Danfeng Zhang](https://users.cs.duke.edu/~dz132/). 
+Hello! I'm Aaryan (Pronouns: He/Him), a computer science Ph.D. student at the school of [computer, information, and data sciences](https://cdis.wisc.edu/) University of Wisconsin-Madison in the [madPL](https://madpl.cs.wisc.edu/) group advised by [Tej Chajed](https://www.chajed.io/). Before coming to Madison, I did my bachelors at Penn State University in Computer science with honors in computer science, advised by [Danfeng Zhang](https://users.cs.duke.edu/~dz132/). 
 
 ## Research 
 I am boradly interested in formal verification, i.e. proving that a piece of code is doing what we expect it to do. My current work revolves around proving properties like saftey for distributed systems. I am interested in verifying consensus algorithms (like Raft or Delos) used in distributed system to achieve agreement on a value or a decision using concurrent sepration logic (a formal system for reasoning about concurrent programs). I am also interested in security, and I have worked on a project on formal verification for differential privacy. 

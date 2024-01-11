@@ -7,7 +7,7 @@
 
 # Site Settings
 locale: "en-US"
-title: "Aaryan Patel's Personal Website"
+title: "Home"
 title_separator: "-"
 name: &name "Aaryan Patel"
 description: &description "personal description"
@@ -79,12 +79,12 @@ analytics:
 # Site Author
 author:
   name: "Aaryan Patel"
-  pronouns: "He/Him"
+  # pronouns: "He/Him"
   avatar: "profile.jpg"
-  bio: "PhD Student, Department of Computer Sciences"
+  bio: "PhD Student, University of Wisconsin-Madison"
   office: "1210 W Dayton St. # 3241"
-  location: "Madison, WI"
-  employer: "UW-Madison"
+  # location: "Madison, WI"
+  # employer: "UW-Madison"
   # pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
   # googlescholar    : "http://yourfullgooglescholarurl.com"
   email: "patelaaryan@cs.wisc.edu"
