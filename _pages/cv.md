@@ -7,4 +7,6 @@ redirect_from:
   - /resume
 ---
 
-<embed src="{{ site.baseurl }}/_pages/AaryanPatel_CV_2023.pdf" width="600" height="700" type='application/pdf'>
+[Download PDF]({{site.baseurl}}/_pages/cv.pdf)
+
+<!-- <embed src="{{ site.baseurl }}/_pages/AaryanPatel_CV_2023.pdf" width="600" height="700" type='application/pdf'> -->

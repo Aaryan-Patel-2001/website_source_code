@@ -3,10 +3,9 @@ title: "Formal verification of approximate differential privacy via the characte
 collection: talks
 type: "Poster Presentation @ Student Research Competition"
 # permalink: /talks/2012-03-01-talk-1
-venue: "ACM SIGPLAN PLDI 23 - SRC"
+venue: "ACM SIGPLAN PLDI 23 - Student Research Competition"
 date: 2023-06-19
 location: "Orlando, Florida"
 ---
 
-![Poster](/images/PLDI_POSTER.png)
-
+[Poster](/images/PLDI_POSTER.png)
