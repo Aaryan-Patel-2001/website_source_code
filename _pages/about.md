@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-Hello! I’m Aaryan (Pronouns: He/Him), a computer science Ph.D. student at the School of [Computer, Information, and Data Sciences](https://cdis.wisc.edu/) at The University of Wisconsin-Madison. I am broadly interested in programming languages and compilers. Before coming to Madison, I did my bachelor's at Penn State University in Computer science with honors in computer science, where I was advised by Danfeng Zhang.
+Hello! I’m Aaryan (Pronouns: He/Him), a computer science Ph.D. student at the School of [Computer, Information, and Data Sciences](https://cdis.wisc.edu/) in the [madPL group](https://madpl.cs.wisc.edu/) at The University of Wisconsin-Madison. I am broadly interested in programming languages and compilers. Before coming to Madison, I did my bachelor's at Penn State University in Computer science with honors in computer science, where I was advised by Danfeng Zhang.
 
 ## Research
 
