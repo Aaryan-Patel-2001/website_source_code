@@ -15,7 +15,7 @@ I am broadly interested in privacy, programming languages, and program analysis.
 
 During undergrad, I worked on developing a language and novel type system for automatically enforcing approximate differentially privacy for programs that use Gaussian noise. The type system is sound and transforms a probabilistic differentially private program into a deterministic one which makes the privacy costs explicit using the characteristic function of privacy loss random variable. This deterministic program can be verified using an existing off the shelf verifier, like Dafny or CPAChecker. 
 
-Another interesting project I worked on was a final project for _CS 782 - Advanced Security and Privacy_ (Taught by Prof. Kaseem Fawaz) where I used Large language models and static call graph analysis for checking consistency between commit messages and code changes on GitHub. I have also done an independent study with Loris D’Antoni studying capabilities of large language models for program synthesis. I explored grammar-constrained decoding, a technique to generate output constrained by context-free grammar. 
+Another interesting project I worked on was a final project for _CS 782 - Advanced Security and Privacy_ (Taught by Prof. Kaseem Fawaz) where I used Large language models and static call graph analysis for checking consistency between commit messages and code changes on GitHub. I have also done an independent study with Prof. Loris D’Antoni studying capabilities of large language models for program synthesis. I explored grammar-constrained decoding, a technique to generate output constrained by context-free grammar. 
 
 ## Personal
 
