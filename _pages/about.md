@@ -25,7 +25,7 @@ During undergrad, I worked on developing a language and novel type system for au
 
 QGrads, Grad Student Org at UW-Madison, President<br>
 Artifact Evaluation Committee, IEEE S&P 2026<br>
-Poster Committee, IEEE S&P 2025<br>   
+Poster Committee, IEEE S&P 2025<br>
 Student volunteer, ACM PLDI 2023 
 
 
