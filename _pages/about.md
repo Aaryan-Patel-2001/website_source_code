@@ -35,7 +35,7 @@ Outside of work, I like weightlifting, running, swimming, and playing tennis.
 
 ## News
 
-_May 2026_: 
+_April 2026_: 
   1. I passed my PhD Qualifying exam 
   2. 'Analyzing gem5 commit-code inconsistency with LLMs' accepted for presentation at gem5 workshop (ISCA '26) 
 
