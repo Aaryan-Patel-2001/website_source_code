@@ -11,7 +11,7 @@ redirect_from:
 Hello! I’m Aaryan (Pronouns: He/Him), a Computer Science Ph.D. student at the School of [Computer, Information, and Data Sciences](https://cdis.wisc.edu/) in the [madS&P](https://madsp.cs.wisc.edu/) and [madPL](https://madpl.cs.wisc.edu/) groups at The University of Wisconsin-Madison where I am fortunate to be advised by [Prof. Ethan Cecchetti](https://cecchetti.sites.cs.wisc.edu/). I did my bachelor's at Penn State University in Computer science with honors in computer science, where I was advised by Prof. Danfeng Zhang.
 
 ## Research
-I am broadly interested in security and privacy, programming languages, and program analysis. A lot of my work uses these techniques to check human-facing claims regarding software artifacts and the actual program behavior. I am currently working on two projects. 
+I am broadly interested in security and privacy, programming languages, and program analysis. A lot of my work uses programming languages and program analysis techniques to check human-facing security and privacy claims regarding software artifacts and the actual program behavior. I am currently working on two projects. 
 
 My first project is about using static analysis and large language models to establish consistency between commit messages and code changes for open source software like [gem5](https://github.com/gem5/gem5) maintained on GitHub. Just getting started, but I previously worked on this as a part of course project in _CS 782 - Advanced Security and Privacy_ where I used call graph analysis and different prompting techniques, made some benchmark datasets, and got baseline results using commits in machine learning library [pytorch](https://github.com/pytorch/pytorch). 
 
@@ -35,6 +35,8 @@ Outside of work, I like weightlifting, running, swimming, and playing tennis.
 
 ## News
 
+_May 2026_: I finished all the M.S. CS coursework requirements
+
 _April 2026_: 
   1. I passed my PhD Qualifying exam 
   2. 'Analyzing gem5 commit-code inconsistency with LLMs' accepted for presentation at gem5 workshop (ISCA '26) 
@@ -45,6 +47,6 @@ _November 2024_: I attended [Midwest Security Workshop](https://www.midwestsecur
 
 _June 2024_: I attended [Oregon Programming Languages Summer School](https://www.cs.uoregon.edu/research/summerschool/summer24/)
 
-_September 2023_: Started Ph.D. at UW Madison Computer Sciences
+<!-- _September 2023_: Started Ph.D. at UW Madison Computer Sciences
 
-_June 2023_: I attended my first academic conference - Programming language Design and Implementation
+_June 2023_: I attended my first academic conference - Programming language Design and Implementation -->
