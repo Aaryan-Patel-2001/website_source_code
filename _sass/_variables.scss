@@ -47,24 +47,25 @@ $type-size-8                : 0.625em;  // ~10px
    Colors
    ========================================================================== */
 
-$gray                       : #7a8288;
-$dark-gray                  : mix(#000, $gray, 40%);
-$darker-gray                : mix(#000, $gray, 60%);
-$light-gray                 : mix(#fff, $gray, 50%);
-$lighter-gray               : mix(#fff, $gray, 90%);
+$gray                       : #a7b0bf;
+$dark-gray                  : #d8dee9;
+$darker-gray                : #f2f4f8;
+$light-gray                 : #2a2f3a;
+$lighter-gray               : #171a21;
 
-$body-color                 : #fff;
-$background-color           : #fff;
-$code-background-color      : #fafafa;
-$code-background-color-dark : $light-gray;
-$text-color                 : $dark-gray;
-$border-color               : $lighter-gray;
+$body-color                 : #0f1117;
+$background-color           : #0f1117;
+$surface-color              : #171a21;
+$code-background-color      : #171a21;
+$code-background-color-dark : #11141a;
+$text-color                 : #d8dee9;
+$border-color               : #2a2f3a;
 
-$primary-color              : #7a8288;
+$primary-color              : #7cc7e8;
 $success-color              : #62c462;
 $warning-color              : #f89406;
 $danger-color               : #ee5f5b;
-$info-color                 : #52adc8;
+$info-color                 : #7cc7e8;
 
 /* brands */
 $behance-color              : #1769FF;
@@ -72,7 +73,7 @@ $dribbble-color             : #ea4c89;
 $facebook-color             : #3b5998;
 $flickr-color               : #ff0084;
 $foursquare-color           : #0072b1;
-$github-color               : #171516;
+$github-color               : #d8dee9;
 $google-plus-color          : #dd4b39;
 $instagram-color            : #517fa4;
 $lastfm-color               : #d51007;
@@ -90,11 +91,11 @@ $xing-color                 : #006567;
 
 
 /* links */
-$link-color                 : $info-color;
-$link-color-hover           : mix(#000, $link-color, 25%);
-$link-color-visited         : mix(#fff, $link-color, 25%);
-$masthead-link-color        : $primary-color;
-$masthead-link-color-hover  : mix(#000, $primary-color, 25%);
+$link-color                 : #7cc7e8;
+$link-color-hover           : #a6dcf2;
+$link-color-visited         : #b6d9ea;
+$masthead-link-color        : #d8dee9;
+$masthead-link-color-hover  : #a6dcf2;
 
 
 /*

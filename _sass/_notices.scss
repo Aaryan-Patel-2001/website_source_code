@@ -16,7 +16,9 @@
   font-family: $global-font-family;
   font-size: $type-size-6 !important;
   text-indent: initial; /* override*/
-  background-color: mix(#fff, $notice-color, 90%);
+  color: $text-color;
+  background-color: $surface-color;
+  border: 1px solid mix($background-color, $notice-color, 50%);
   border-radius: $border-radius;
   box-shadow: 0 1px 1px rgba($notice-color, 0.25);
 
@@ -47,12 +49,12 @@
     color: $notice-color;
 
     &:hover {
-      color: mix(#000, $notice-color, 40%);
+      color: $link-color-hover;
     }
   }
 
   code {
-    background-color: mix(#fff, $notice-color, 95%)
+    background-color: $code-background-color-dark;
   }
 
   ul {

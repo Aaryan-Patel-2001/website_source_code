@@ -1,0 +1,61 @@
+---
+layout: archive
+title: "Recipes"
+permalink: /recipes/
+author_profile: true
+---
+
+{% include base_path %}
+
+<style>
+  .recipe-cuisine-section {
+    clear: both;
+    display: flow-root;
+    margin-bottom: 2.5em;
+  }
+
+  .recipe-cuisine-section + .recipe-cuisine-section {
+    margin-top: 1.5em;
+  }
+
+  .recipe-cuisine-section .grid__wrapper {
+    display: flow-root;
+  }
+
+  .recipe-cuisine-section .archive__item-teaser {
+    position: relative;
+  }
+
+  .recipe-favorite-badge {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 1;
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #d8a629;
+    border-radius: 4px;
+    color: #ffd166;
+    background: rgba(15, 17, 23, 0.82);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+</style>
+
+{% assign recipes_by_cuisine = site.recipes | group_by: "cuisine" | sort: "name" %}
+
+{% for cuisine in recipes_by_cuisine %}
+  <section class="recipe-cuisine-section">
+    <h2>{{ cuisine.name | default: "Other" }}</h2>
+    <div class="grid__wrapper">
+      {% assign sorted_recipes = cuisine.items | sort: "title" %}
+      {% for post in sorted_recipes %}
+        {% include archive-single.html type="grid" %}
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}

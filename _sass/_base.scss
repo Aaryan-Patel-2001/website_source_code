@@ -11,6 +11,7 @@ body {
   margin: 0;
   padding: 0;
   padding-bottom: 9em;
+  background-color: $background-color;
   color: $text-color;
   font-family: $global-font-family;
   line-height: 1.5;
@@ -248,8 +249,8 @@ figcaption {
     transition: $global-transition;
 
     &:hover {
-      color: #000;
-      border-bottom-color: #000;
+      color: $link-color-hover;
+      border-bottom-color: $link-color-hover;
     }
   }
 }
