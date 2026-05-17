@@ -1,7 +1,7 @@
 ---
 title: "Halal cart chicken and rice"
 excerpt: "Street-cart-style marinated chicken served over spiced yellow rice with creamy white sauce and spicy red sauce."
-cuisine: "Other"
+cuisine: "Mediterranean"
 meal: "Dinner"
 time: "Infinite"
 favorite: true
@@ -9,7 +9,7 @@ source: "https://www.seriouseats.com/serious-eats-halal-cart-style-chicken-and-r
 header:
   teaser: recipes/thumbs/sunset.jpg
 ---
-**Cuisine:** Other  
+**Cuisine:** Mediterranean  
 **Meal:** Dinner  
 
 ## Ingredients  

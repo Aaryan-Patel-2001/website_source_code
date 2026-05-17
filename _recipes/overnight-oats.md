@@ -1,13 +1,13 @@
 ---
 title: "Overnight Oats"
 excerpt: "A no-cook breakfast where oats soften overnight into a creamy, customizable bowl."
-cuisine: "Other"
+cuisine: "Breakfast"
 meal: "Breakfast"
 time: "TBD"
 header:
   teaser: recipes/thumbs/sunset.jpg
 ---
-**Cuisine:** Other  
+<!-- **Cuisine:** Breakfast   -->
 **Meal:** Breakfast  
 
 ## Ingredients

@@ -1,14 +1,14 @@
 ---
 title: "Quinoa and Black Bean bowl"
 excerpt: "A filling grain bowl with quinoa, black beans, feta cheese, tomatoes and avocados."
-cuisine: "Other"
+cuisine: "American"
 meal: "Dinner"
 time: "TBD"
 favorite: true
 header:
   teaser: recipes/thumbs/sunset.jpg
 ---
-**Cuisine:** Other  
+**Cuisine:** American  
 **Meal:** Dinner  
 
 - Ingredients:

@@ -1,14 +1,14 @@
 ---
 title: "Harissa honey chicken"
 excerpt: "Juicy chicken glazed with smoky harissa, honey, lemon, garlic, and warm spices."
-cuisine: "Other"
+cuisine: "Mediterranean"
 meal: "Dinner"
 time: "TBD"
 source: "https://foolproofliving.com/harissa-honey-chicken/"
 header:
   teaser: recipes/thumbs/sunset.jpg
 ---
-**Cuisine:** Other  
+**Cuisine:** Mediterranean  
 **Meal:** Dinner  
 
 **Ingredients**
