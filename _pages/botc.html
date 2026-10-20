@@ -196,10 +196,7 @@ sitemap: false
           <legend>As a player</legend>
           <div class="botc-grid">
             <div class="botc-field"><span>Starting character</span><div class="botc-picker" data-picker="startingCharacter"></div></div>
-            <div class="botc-field">
-              <label class="botc-check"><input type="checkbox" name="sameFinal" checked> Ended as the same character</label>
-              <div id="botc-final-wrap" hidden><span>Final character</span><div class="botc-picker" data-picker="finalCharacter"></div></div>
-            </div>
+            <div class="botc-field"><span>Changed into (optional, in order)</span><div class="botc-picker" data-picker="otherCharacters"></div></div>
             <div class="botc-field"><span>Final alignment</span>
               <div class="botc-radios">
                 <label><input type="radio" name="finalAlignment" value="good"> Good</label>
@@ -209,6 +206,7 @@ sitemap: false
             <div class="botc-field"><span>At the end</span>
               <label class="botc-check"><input type="checkbox" name="aliveAtEnd"> Alive at end</label>
               <label class="botc-check"><input type="checkbox" name="wasExecuted"> Was executed</label>
+              <label class="botc-check"><input type="checkbox" name="diedAtNight"> Died in the night</label>
             </div>
           </div>
         </fieldset>
@@ -218,8 +216,8 @@ sitemap: false
           <div class="botc-grid">
             <div class="botc-field"><span>Demon(s) — starting demon first</span><div class="botc-picker" data-picker="demons"></div></div>
             <div class="botc-field"><span>Minions</span><div class="botc-picker" data-picker="minions"></div></div>
-            <label class="botc-field"><span>Outsiders in play</span><input type="number" name="outsiderCount" min="0" max="10"></label>
-            <div class="botc-field"><span>Notable characters (optional)</span><div class="botc-picker" data-picker="notableCharacters"></div></div>
+            <div class="botc-field"><span>Townsfolk</span><div class="botc-picker" data-picker="townsfolk"></div></div>
+            <div class="botc-field"><span>Outsiders</span><div class="botc-picker" data-picker="outsiders"></div></div>
           </div>
         </fieldset>
 

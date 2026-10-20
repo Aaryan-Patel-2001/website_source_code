@@ -54,6 +54,13 @@
     for (const c of [].concat(children || [])) if (c != null) node.append(c);
     return node;
   };
+  // Ordered characters a player was in a game, starting character first. Older records only stored finalCharacter.
+  const characterChain = (g) => {
+    const chain = g.startingCharacter ? [g.startingCharacter] : [];
+    if (Array.isArray(g.otherCharacters)) chain.push(...g.otherCharacters);
+    else if (g.finalCharacter && g.startingCharacter && g.finalCharacter.name !== g.startingCharacter.name) chain.push(g.finalCharacter);
+    return chain;
+  };
   const pct = (num, den) => den ? Math.round((num / den) * 100) + '%' : '–';
   const todayISO = () => {
     const d = new Date();
@@ -232,6 +239,8 @@
       const favDemon = this.mode(st.flatMap((g, i) => uniqNames(g.demons).map((name) => ({ name, rank: i }))));
       const favMinion = this.mode(st.flatMap((g, i) => uniqNames(g.minions).map((name) => ({ name, rank: i }))));
       const alive = played.filter((g) => g.aliveAtEnd).length;
+      const executed = played.filter((g) => g.wasExecuted).length;
+      const diedAtNight = played.filter((g) => g.diedAtNight).length;
 
       let streak = { type: null, n: 0 };
       for (const g of played) {
@@ -256,7 +265,7 @@
 
       return {
         total: sorted.length, played: played.length, storytold: st.length, wins, losses: played.length - wins,
-        stEvil, stGood: st.length - stEvil, byAlign, mostPlayed, favDemon, favMinion, alive, streak, byScript, byPlayerCount,
+        stEvil, stGood: st.length - stEvil, byAlign, mostPlayed, favDemon, favMinion, alive, executed, diedAtNight, streak, byScript, byPlayerCount,
         sorted,
       };
     },
@@ -290,7 +299,7 @@
         this.card('Most played character', s.mostPlayed ? s.mostPlayed.name : '–', s.mostPlayed ? `${s.mostPlayed.count}× as starting character` : ''),
         this.card('Favourite demon (ST)', s.favDemon ? s.favDemon.name : '–', s.favDemon ? `in ${s.favDemon.count} of ${s.storytold} games` : ''),
         this.card('Favourite minion (ST)', s.favMinion ? s.favMinion.name : '–', s.favMinion ? `in ${s.favMinion.count} of ${s.storytold} games` : ''),
-        this.card('Survival rate', pct(s.alive, s.played), s.played ? `alive at the end in ${s.alive} games` : ''),
+        this.card('Survival rate', pct(s.alive, s.played), s.played ? `executed ${s.executed}× · died at night ${s.diedAtNight}×` : ''),
         this.card('Current streak', s.streak.type ? `${s.streak.n}${s.streak.type}` : '–', s.streak.type ? (s.streak.type === 'W' ? 'wins in a row' : 'losses in a row') : '',
           s.streak.type === 'W' ? 'good' : s.streak.type === 'L' ? 'evil' : ''),
       );
@@ -345,7 +354,7 @@
     row(g, unlocked) {
       const isPlayer = g.role === 'player';
       const you = isPlayer
-        ? [(g.startingCharacter || {}).name || '?', g.finalCharacter && g.finalCharacter.name !== (g.startingCharacter || {}).name ? ` → ${g.finalCharacter.name}` : ''].join('')
+        ? characterChain(g).map((c) => c.name).join(' → ') || '?'
         : (g.demons || []).map((d) => d.name).join(' → ') || '?';
       const winnerBadge = el('span', { class: 'botc-badge botc-badge--' + g.winner, text: g.winner === 'good' ? 'Good' : 'Evil' });
       let result;
@@ -544,19 +553,22 @@
       this.node = $('#botc-game-form');
       const getScript = () => this.node.elements.scriptId.value;
       const mk = (name, o) => { this.pickers[name] = createPicker($(`[data-picker="${name}"]`), { getScript, ...o }); };
-      mk('startingCharacter', { multi: false, teams: null, customTeam: null, onChange: (v) => this.autoAlignment(v) });
-      mk('finalCharacter', { multi: false, teams: null, customTeam: null, onChange: (v) => this.autoAlignment(v) });
+      mk('startingCharacter', { multi: false, teams: null, customTeam: null, onChange: (v) => { if (!this.pickers.otherCharacters.get().length) this.autoAlignment(v); } });
+      mk('otherCharacters', { multi: true, teams: null, customTeam: null, onChange: (v) => this.autoAlignment(v.length ? [v[v.length - 1]] : this.pickers.startingCharacter.get()) });
       mk('demons', { multi: true, teams: ['demon'], customTeam: 'demon' });
       mk('minions', { multi: true, teams: ['minion'], customTeam: 'minion' });
-      mk('notableCharacters', { multi: true, teams: null, customTeam: null });
+      mk('townsfolk', { multi: true, teams: ['townsfolk'], customTeam: 'townsfolk' });
+      mk('outsiders', { multi: true, teams: ['outsider'], customTeam: 'outsider' });
 
       this.node.elements.date.value = todayISO();
       for (const r of this.node.elements.role) r.addEventListener('change', () => this.syncRole());
       this.node.elements.scriptId.addEventListener('change', () => this.syncScript());
-      this.node.elements.sameFinal.addEventListener('change', () => this.syncFinal());
+      for (const name of ['aliveAtEnd', 'wasExecuted', 'diedAtNight']) {
+        this.node.elements[name].addEventListener('change', (e) => this.syncEndState(name, e.target.checked));
+      }
       this.node.addEventListener('submit', (e) => { e.preventDefault(); this.submit(); });
       $('#botc-cancel-btn').addEventListener('click', () => this.reset());
-      this.syncRole(); this.syncScript(); this.syncFinal();
+      this.syncRole(); this.syncScript();
     },
 
     syncRole() {
@@ -569,8 +581,12 @@
       $('#botc-script-name-field').hidden = this.node.elements.scriptId.value !== 'custom';
       for (const p of Object.values(this.pickers)) p.refresh();
     },
-    syncFinal() {
-      $('#botc-final-wrap').hidden = this.node.elements.sameFinal.checked;
+    // "Alive at end" cannot coexist with either way of dying; the two death options are exclusive too.
+    syncEndState(changed, checked) {
+      if (!checked) return;
+      const f = this.node.elements;
+      if (changed === 'aliveAtEnd') { f.wasExecuted.checked = false; f.diedAtNight.checked = false; }
+      else { f.aliveAtEnd.checked = false; if (changed === 'wasExecuted') f.diedAtNight.checked = false; else f.wasExecuted.checked = false; }
     },
     // Pre-select the alignment from the chosen character's team (travellers can be either, so leave as is).
     autoAlignment(v) {
@@ -611,17 +627,16 @@
       };
       if (role === 'player') {
         const start = this.pickers.startingCharacter.get()[0];
-        const fin = f.sameFinal.checked ? start : this.pickers.finalCharacter.get()[0];
+        const others = this.pickers.otherCharacters.get();
+        const fin = others.length ? others[others.length - 1] : start;
         if (!start) errors.push('starting character');
-        if (!fin) errors.push('final character');
         if (!f.finalAlignment.value) errors.push('final alignment');
-        Object.assign(g, { startingCharacter: start, finalCharacter: fin, finalAlignment: f.finalAlignment.value,
-          aliveAtEnd: f.aliveAtEnd.checked, wasExecuted: f.wasExecuted.checked });
+        Object.assign(g, { startingCharacter: start, otherCharacters: others, finalCharacter: fin, finalAlignment: f.finalAlignment.value,
+          aliveAtEnd: f.aliveAtEnd.checked, wasExecuted: f.wasExecuted.checked, diedAtNight: f.diedAtNight.checked });
       } else {
         const demons = this.pickers.demons.get();
         if (!demons.length) errors.push('at least one demon');
-        const oc = f.outsiderCount.value === '' ? null : Number(f.outsiderCount.value);
-        Object.assign(g, { demons, minions: this.pickers.minions.get(), outsiderCount: oc, notableCharacters: this.pickers.notableCharacters.get() });
+        Object.assign(g, { demons, minions: this.pickers.minions.get(), townsfolk: this.pickers.townsfolk.get(), outsiders: this.pickers.outsiders.get() });
       }
       return { game: g, errors };
     },
@@ -640,19 +655,19 @@
       this.syncRole(); this.syncScript();
       if (g.role === 'player') {
         this.pickers.startingCharacter.set(g.startingCharacter ? [g.startingCharacter] : []);
-        const same = !g.finalCharacter || (g.startingCharacter && g.finalCharacter.name === g.startingCharacter.name);
-        f.sameFinal.checked = same;
-        this.pickers.finalCharacter.set(same ? [] : [g.finalCharacter]);
+        this.pickers.otherCharacters.set(characterChain(g).slice(1));
         f.finalAlignment.value = g.finalAlignment || '';
         f.aliveAtEnd.checked = !!g.aliveAtEnd;
         f.wasExecuted.checked = !!g.wasExecuted;
+        f.diedAtNight.checked = !!g.diedAtNight;
       } else {
         this.pickers.demons.set(g.demons || []);
         this.pickers.minions.set(g.minions || []);
-        f.outsiderCount.value = g.outsiderCount == null ? '' : g.outsiderCount;
-        this.pickers.notableCharacters.set(g.notableCharacters || []);
+        // Older records had notableCharacters instead of townsfolk/outsiders; split them by team.
+        const legacy = g.notableCharacters || [];
+        this.pickers.townsfolk.set(g.townsfolk || legacy.filter((c) => c.team === 'townsfolk'));
+        this.pickers.outsiders.set(g.outsiders || legacy.filter((c) => c.team === 'outsider'));
       }
-      this.syncFinal();
     },
 
     reset() {
@@ -663,7 +678,7 @@
       $('#botc-admin-title').textContent = 'Add a game';
       $('#botc-cancel-btn').hidden = true;
       $('#botc-save-btn').textContent = 'Save game';
-      this.syncRole(); this.syncScript(); this.syncFinal();
+      this.syncRole(); this.syncScript();
       this.setMsg('');
     },
 
