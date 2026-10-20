@@ -106,6 +106,23 @@ sitemap: false
   .botc-dd__ed { color: var(--botc-muted); font-size: 0.8em; }
   .botc-team-good { color: var(--botc-good); }
   .botc-team-evil { color: var(--botc-evil); }
+
+  /* Phones: 16px inputs stop iOS Safari zooming into fields; bigger tap targets. */
+  @media (max-width: 600px) {
+    .botc input[type=text], .botc input[type=number], .botc input[type=date], .botc input[type=password],
+    .botc select, .botc textarea { font-size: 16px; padding: 0.6em 0.7em; min-height: 44px; }
+    .botc-dd { font-size: 16px; max-height: 14em; -webkit-overflow-scrolling: touch; }
+    .botc-dd li { padding: 0.7em 0.9em; }
+    .botc-dd li.botc-dd__group { padding-top: 0.7em; padding-bottom: 0.3em; }
+    .botc-chip { font-size: 1em; padding: 0.3em 0.4em 0.3em 0.8em; }
+    .botc-chip button { padding: 0.25em 0.6em; font-size: 1.25em; }
+    .botc-chip select { font-size: 14px; min-height: 0; padding: 0.2em 0.3em; }
+    .botc-btn { padding: 0.7em 1.3em; min-height: 44px; }
+    .botc-row-actions button { min-height: 36px; padding: 0.3em 0.8em; }
+    .botc-radios label, .botc-check { min-height: 2.4em; }
+    .botc input[type=checkbox], .botc input[type=radio] { width: 1.25em; height: 1.25em; }
+    .botc-field { font-size: 0.95em; }
+  }
 </style>
 
 <div class="botc" id="botc">

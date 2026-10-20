@@ -414,6 +414,15 @@
       return matched.map((x) => x.r);
     }
 
+    // Select on pointerdown so it wins the race with the input's blur (mouse, touch and pen);
+    // click is a fallback for browsers that deliver no pointer events for taps.
+    function onPick(li, fn) {
+      let picked = false;
+      li.addEventListener('pointerdown', (e) => { e.preventDefault(); picked = true; fn(); setTimeout(() => { picked = false; }, 500); });
+      li.addEventListener('mousedown', (e) => e.preventDefault());
+      li.addEventListener('click', (e) => { e.preventDefault(); if (!picked) fn(); });
+    }
+
     function open() {
       const q = input.value.trim();
       const found = candidates(q);
@@ -429,14 +438,14 @@
           el('span', { text: r.name }),
           el('span', { class: 'botc-dd__ed', text: EDITION_LABEL[r.edition] || '' }),
         ]);
-        li.addEventListener('mousedown', (e) => { e.preventDefault(); choose({ id: r.id, name: r.name, team: r.team }); });
+        onPick(li, () => choose({ id: r.id, name: r.name, team: r.team }));
         items.push({ li, value: { id: r.id, name: r.name, team: r.team } });
         list.append(li);
       }
       if (q) {
         const li = el('li', { role: 'option', class: 'botc-dd__custom', text: `Use "${q}" as a custom character` });
         const value = { id: null, name: q, team: opts.customTeam || (opts.teams && opts.teams[0]) || 'townsfolk' };
-        li.addEventListener('mousedown', (e) => { e.preventDefault(); choose(value); });
+        onPick(li, () => choose(value));
         items.push({ li, value });
         list.append(li);
       }
