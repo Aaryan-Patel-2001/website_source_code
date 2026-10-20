@@ -44,7 +44,32 @@ author_profile: true
     text-transform: uppercase;
     pointer-events: none;
   }
+
+  /* Recipe search */
+  .recipe-search { margin: 0.5em 0 1.5em; }
+  .recipe-search__row { display: flex; gap: 0.5em; align-items: center; max-width: 34em; }
+  .recipe-search__input { flex: 1 1 auto; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 0.6em 0.8em;
+    background: #11141a; color: #d8dee9; border: 1px solid #2a2f3a; border-radius: 6px; min-height: 44px; }
+  .recipe-search__input:focus { outline: 2px solid #7cc7e8; outline-offset: 1px; }
+  .recipe-search__clear { font: inherit; background: transparent; color: #8d95a5; border: 1px solid #2a2f3a; border-radius: 6px;
+    padding: 0.5em 0.8em; min-height: 44px; cursor: pointer; }
+  .recipe-search__clear[hidden] { display: none; }
+  .recipe-search__count { font-size: 0.8em; color: #8d95a5; margin-top: 0.4em; }
+  .recipe-search__none { color: #8d95a5; margin: 1em 0 2em; }
+  .recipe-search__none[hidden], .recipe-cuisine-section[hidden], .grid__item[hidden] { display: none; }
 </style>
+
+<div class="recipe-search">
+  <div class="recipe-search__row">
+    <input type="search" id="recipe-search-input" class="recipe-search__input" placeholder="Search by name, ingredient, cuisine or meal…"
+           aria-label="Search recipes" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button type="button" id="recipe-search-clear" class="recipe-search__clear" hidden>Clear</button>
+  </div>
+  <div class="recipe-search__count" id="recipe-search-count" aria-live="polite"></div>
+</div>
+<p class="recipe-search__none" id="recipe-search-none" hidden>No recipes match. Try fewer or different words.</p>
+
+<script type="application/json" id="recipe-search-index">[{% for post in site.recipes %}{% capture body %}{{ post.content | markdownify | strip_html | normalize_whitespace | truncate: 4000 }}{% endcapture %}{"url":{{ post.url | jsonify }},"text":{{ post.title | append: " " | append: post.excerpt | append: " " | append: post.cuisine | append: " " | append: post.meal | append: " " | append: post.time | append: " " | append: body | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 
 {% assign recipes_by_cuisine = site.recipes | group_by: "cuisine" | sort: "name" %}
 
@@ -59,3 +84,5 @@ author_profile: true
     </div>
   </section>
 {% endfor %}
+
+<script src="{{ base_path }}/assets/js/recipe-search.js" defer></script>
