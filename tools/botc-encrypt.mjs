@@ -14,7 +14,6 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import readline from 'node:readline';
 
 const subtle = globalThis.crypto.subtle;
 const enc = new TextEncoder();
@@ -40,11 +39,11 @@ async function main() {
   if (!Number.isInteger(iterations) || iterations < 100000) throw new Error('--iterations must be >= 100000');
   if (args.expires && !/^\d{4}-\d{2}-\d{2}$/.test(args.expires)) throw new Error('--expires must be YYYY-MM-DD');
 
-  const token = (await ask('GitHub fine-grained token: ', true)).trim();
+  const token = (await ask('GitHub fine-grained token: ')).trim();
   if (!token) throw new Error('empty token');
-  const pass1 = await ask(`Passcode (min ${MIN_PASSCODE} chars): `, true);
+  const pass1 = await ask(`Passcode (min ${MIN_PASSCODE} chars): `);
   if (pass1.length < MIN_PASSCODE) throw new Error(`passcode must be at least ${MIN_PASSCODE} characters`);
-  const pass2 = await ask('Passcode again: ', true);
+  const pass2 = await ask('Passcode again: ');
   if (pass1 !== pass2) throw new Error('passcodes do not match');
 
   const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -77,7 +76,7 @@ async function main() {
 
 async function verify() {
   const secret = JSON.parse(readFileSync(OUT, 'utf8'));
-  const pass = await ask('Passcode: ', true);
+  const pass = await ask('Passcode: ');
   try {
     const token = await decrypt(secret, pass);
     console.log(`OK (token decrypts, ${token.length} chars, repo ${secret.owner}/${secret.repo})`);
@@ -123,27 +122,35 @@ function parseArgs(argv) {
   return out;
 }
 
-// Masked prompt on a TTY; plain line read otherwise (stdin is read once and dequeued).
-function ask(question, hidden) {
+// Masked prompt on a TTY (raw mode, nothing echoed); plain line read otherwise (stdin read once and dequeued).
+function ask(question) {
   if (!process.stdin.isTTY) {
-    if (!pipedLines) pipedLines = readFileSync(0, "utf8").split("\n");
-    return Promise.resolve(pipedLines.shift() ?? "");
+    if (!pipedLines) pipedLines = readFileSync(0, 'utf8').split('\n');
+    return Promise.resolve(pipedLines.shift() ?? '');
   }
-  return new Promise((resolve, reject) => {
-    const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY });
-    let muted = false;
-    if (process.stdin.isTTY && hidden) {
-      const write = rl._writeToOutput.bind(rl);
-      rl._writeToOutput = (s) => { if (!muted) write(s); };
-    }
-    rl.question(question, (answer) => {
-      muted = false;
-      if (process.stdin.isTTY && hidden) process.stdout.write('\n');
-      rl.close();
-      resolve(answer);
-    });
-    muted = true;
-    rl.on('close', () => resolve(''));
-    rl.on('error', reject);
+  return new Promise((resolve) => {
+    const stdin = process.stdin;
+    process.stdout.write(question);
+    stdin.setRawMode(true);
+    stdin.resume();
+    stdin.setEncoding('utf8');
+    let buf = '';
+    const done = (value) => {
+      stdin.off('data', onData);
+      stdin.setRawMode(false);
+      stdin.pause();
+      process.stdout.write('\n');
+      resolve(value);
+    };
+    const onData = (chunk) => {
+      for (const ch of chunk) {
+        if (ch === '\r' || ch === '\n') return done(buf);
+        if (ch === '\u0003') { process.stdout.write('\n'); process.exit(130); }
+        if (ch === '\u007f' || ch === '\b') { buf = buf.slice(0, -1); continue; }
+        if (ch < ' ') continue; // ignore other control characters
+        buf += ch;
+      }
+    };
+    stdin.on('data', onData);
   });
 }
