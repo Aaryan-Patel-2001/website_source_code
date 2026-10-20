@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "games": [
+    {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "date": "2026-09-01",
+      "role": "player",
+      "script": { "id": "tb", "name": "Trouble Brewing" },
+      "playerCount": 10,
+      "travellerCount": 0,
+      "winner": "good",
+      "notes": "Sample game. Nailed the Imp on day 3.",
+      "createdAt": "2026-09-01T22:00:00Z",
+      "startingCharacter": { "id": "empath", "name": "Empath", "team": "townsfolk" },
+      "finalCharacter": { "id": "empath", "name": "Empath", "team": "townsfolk" },
+      "finalAlignment": "good",
+      "aliveAtEnd": true,
+      "wasExecuted": false
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222222",
+      "date": "2026-09-03",
+      "role": "storyteller",
+      "script": { "id": "tb", "name": "Trouble Brewing" },
+      "playerCount": 11,
+      "travellerCount": 0,
+      "winner": "evil",
+      "notes": "Sample game. Scarlet Woman never triggered.",
+      "createdAt": "2026-09-03T22:00:00Z",
+      "demons": [ { "id": "imp", "name": "Imp", "team": "demon" } ],
+      "minions": [
+        { "id": "poisoner", "name": "Poisoner", "team": "minion" },
+        { "id": "scarletwoman", "name": "Scarlet Woman", "team": "minion" }
+      ],
+      "outsiderCount": 1,
+      "notableCharacters": []
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333333",
+      "date": "2026-09-08",
+      "role": "player",
+      "script": { "id": "tb", "name": "Trouble Brewing" },
+      "playerCount": 12,
+      "travellerCount": 1,
+      "winner": "evil",
+      "notes": "Sample game. Bluffed Soldier all game.",
+      "createdAt": "2026-09-08T22:00:00Z",
+      "startingCharacter": { "id": "imp", "name": "Imp", "team": "demon" },
+      "finalCharacter": { "id": "imp", "name": "Imp", "team": "demon" },
+      "finalAlignment": "evil",
+      "aliveAtEnd": true,
+      "wasExecuted": false
+    },
+    {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "date": "2026-09-15",
+      "role": "player",
+      "script": { "id": "snv", "name": "Sects & Violets" },
+      "playerCount": 9,
+      "travellerCount": 0,
+      "winner": "evil",
+      "notes": "Sample game. Executed day 2, Vortox world.",
+      "createdAt": "2026-09-15T22:00:00Z",
+      "startingCharacter": { "id": "empath", "name": "Empath", "team": "townsfolk" },
+      "finalCharacter": { "id": "empath", "name": "Empath", "team": "townsfolk" },
+      "finalAlignment": "good",
+      "aliveAtEnd": false,
+      "wasExecuted": true
+    },
+    {
+      "id": "55555555-5555-4555-8555-555555555555",
+      "date": "2026-09-17",
+      "role": "storyteller",
+      "script": { "id": "snv", "name": "Sects & Violets" },
+      "playerCount": 13,
+      "travellerCount": 0,
+      "winner": "good",
+      "notes": "Sample game.",
+      "createdAt": "2026-09-17T22:00:00Z",
+      "demons": [ { "id": "vortox", "name": "Vortox", "team": "demon" } ],
+      "minions": [
+        { "id": "witch", "name": "Witch", "team": "minion" },
+        { "id": "pithag", "name": "Pit-Hag", "team": "minion" },
+        { "id": "cerenovus", "name": "Cerenovus", "team": "minion" }
+      ],
+      "outsiderCount": 2,
+      "notableCharacters": [ { "id": "savant", "name": "Savant", "team": "townsfolk" } ]
+    },
+    {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "date": "2026-09-22",
+      "role": "player",
+      "script": { "id": "bmr", "name": "Bad Moon Rising" },
+      "playerCount": 14,
+      "travellerCount": 0,
+      "winner": "good",
+      "notes": "Sample game.",
+      "createdAt": "2026-09-22T22:00:00Z",
+      "startingCharacter": { "id": "poisoner", "name": "Poisoner", "team": "minion" },
+      "finalCharacter": { "id": "poisoner", "name": "Poisoner", "team": "minion" },
+      "finalAlignment": "evil",
+      "aliveAtEnd": false,
+      "wasExecuted": true
+    },
+    {
+      "id": "77777777-7777-4777-8777-777777777777",
+      "date": "2026-10-01",
+      "role": "storyteller",
+      "script": { "id": "tb", "name": "Trouble Brewing" },
+      "playerCount": 7,
+      "travellerCount": 0,
+      "winner": "evil",
+      "notes": "Sample game. Teensy-ish.",
+      "createdAt": "2026-10-01T22:00:00Z",
+      "demons": [ { "id": "imp", "name": "Imp", "team": "demon" } ],
+      "minions": [
+        { "id": "poisoner", "name": "Poisoner", "team": "minion" },
+        { "id": "baron", "name": "Baron", "team": "minion" }
+      ],
+      "outsiderCount": 3,
+      "notableCharacters": []
+    },
+    {
+      "id": "88888888-8888-4888-8888-888888888888",
+      "date": "2026-10-06",
+      "role": "player",
+      "script": { "id": "custom", "name": "Catfishing" },
+      "playerCount": 8,
+      "travellerCount": 0,
+      "winner": "good",
+      "notes": "Sample game. Snake Charmer swapped into the Imp, then got executed.",
+      "createdAt": "2026-10-06T22:00:00Z",
+      "startingCharacter": { "id": "snakecharmer", "name": "Snake Charmer", "team": "townsfolk" },
+      "finalCharacter": { "id": "imp", "name": "Imp", "team": "demon" },
+      "finalAlignment": "evil",
+      "aliveAtEnd": false,
+      "wasExecuted": true
+    }
+  ]
+}

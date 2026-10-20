@@ -1,0 +1,246 @@
+---
+layout: archive
+title: "Blood on the Clocktower"
+permalink: /botc/
+author_profile: false
+sitemap: false
+---
+
+{% include base_path %}
+
+<style>
+  .botc { --botc-bg: #171a21; --botc-bg2: #11141a; --botc-border: #2a2f3a; --botc-text: #d8dee9;
+          --botc-muted: #8d95a5; --botc-accent: #7cc7e8; --botc-good: #6fcf97; --botc-evil: #e57373;
+          --botc-warn: #f2c94c; }
+  .botc h2 { font-size: 1.1em; margin: 2em 0 0.75em; border-bottom: 1px solid var(--botc-border); padding-bottom: 0.3em; }
+  .botc-status { padding: 0.6em 0.9em; border: 1px solid var(--botc-border); border-radius: 6px; background: var(--botc-bg);
+                 font-size: 0.85em; color: var(--botc-muted); margin-top: 1em; }
+  .botc-status.is-error { border-color: var(--botc-evil); color: var(--botc-evil); }
+  .botc-status.is-dev { border-color: var(--botc-warn); color: var(--botc-warn); }
+  .botc-status[hidden] { display: none; }
+
+  /* Stat cards */
+  .botc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.75em; }
+  .botc-card { background: var(--botc-bg); border: 1px solid var(--botc-border); border-radius: 8px; padding: 0.8em 0.9em; min-width: 0; }
+  .botc-card__label { font-size: 0.7em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--botc-muted); }
+  .botc-card__value { font-size: 1.5em; font-weight: 700; line-height: 1.2; margin-top: 0.15em; overflow-wrap: anywhere; }
+  .botc-card__sub { font-size: 0.75em; color: var(--botc-muted); margin-top: 0.2em; }
+  .botc-card--good .botc-card__value { color: var(--botc-good); }
+  .botc-card--evil .botc-card__value { color: var(--botc-evil); }
+
+  /* Bar charts */
+  .botc-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1em; }
+  .botc-chart { background: var(--botc-bg); border: 1px solid var(--botc-border); border-radius: 8px; padding: 0.8em 0.9em; }
+  .botc-chart__title { font-size: 0.8em; font-weight: 700; color: var(--botc-muted); margin-bottom: 0.6em; }
+  .botc-bar { display: grid; grid-template-columns: minmax(70px, 38%) 1fr auto; align-items: center; gap: 0.5em; font-size: 0.8em; margin: 0.3em 0; }
+  .botc-bar__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .botc-bar__track { background: var(--botc-bg2); border-radius: 3px; height: 0.9em; overflow: hidden; }
+  .botc-bar__fill { height: 100%; background: var(--botc-accent); border-radius: 3px; }
+  .botc-bar__fill--good { background: var(--botc-good); }
+  .botc-bar__fill--evil { background: var(--botc-evil); }
+  .botc-bar__value { color: var(--botc-muted); font-variant-numeric: tabular-nums; }
+  .botc-empty { color: var(--botc-muted); font-size: 0.85em; }
+
+  /* Table */
+  .botc-table-wrap { overflow-x: auto; }
+  .botc table { font-size: 0.8em; width: 100%; border-collapse: collapse; margin: 0; }
+  .botc th, .botc td { padding: 0.45em 0.6em; border-bottom: 1px solid var(--botc-border); text-align: left; white-space: nowrap; }
+  .botc td.botc-td-wrap { white-space: normal; min-width: 10em; }
+  .botc-badge { display: inline-block; padding: 0.1em 0.5em; border-radius: 999px; font-size: 0.85em; font-weight: 700; }
+  .botc-badge--good { background: rgba(111,207,151,0.18); color: var(--botc-good); }
+  .botc-badge--evil { background: rgba(229,115,115,0.18); color: var(--botc-evil); }
+  .botc-badge--muted { background: rgba(141,149,165,0.18); color: var(--botc-muted); }
+  .botc-row-actions button { font-size: 0.85em; padding: 0.1em 0.5em; margin-right: 0.3em; }
+  .botc-more { font-size: 0.8em; margin-top: 0.5em; }
+
+  /* Forms */
+  .botc form { margin: 0; }
+  .botc fieldset { border: 1px solid var(--botc-border); border-radius: 8px; padding: 0.8em 1em; margin: 0 0 1em; min-width: 0; }
+  .botc fieldset[hidden] { display: none; }
+  .botc legend { font-size: 0.8em; font-weight: 700; color: var(--botc-muted); padding: 0 0.4em; }
+  .botc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75em 1em; }
+  .botc-field { display: flex; flex-direction: column; gap: 0.25em; font-size: 0.85em; min-width: 0; }
+  .botc-field > span { color: var(--botc-muted); font-size: 0.9em; }
+  .botc-field[hidden], .botc-field > div[hidden] { display: none; }
+  .botc-field--wide { grid-column: 1 / -1; }
+  .botc input[type=text], .botc input[type=number], .botc input[type=date], .botc input[type=password],
+  .botc select, .botc textarea {
+    background: var(--botc-bg2); color: var(--botc-text); border: 1px solid var(--botc-border); border-radius: 5px;
+    padding: 0.45em 0.6em; font: inherit; font-size: 1em; width: 100%; box-sizing: border-box; }
+  .botc textarea { min-height: 4em; resize: vertical; }
+  .botc-radios { display: flex; gap: 1em; flex-wrap: wrap; }
+  .botc-radios label, .botc-check { display: inline-flex; align-items: center; gap: 0.35em; cursor: pointer; }
+  .botc-btn { background: var(--botc-accent); color: #0f1117; border: 0; border-radius: 5px; padding: 0.5em 1.1em;
+              font: inherit; font-weight: 700; cursor: pointer; }
+  .botc-btn[disabled] { opacity: 0.5; cursor: default; }
+  .botc-btn--ghost { background: transparent; color: var(--botc-text); border: 1px solid var(--botc-border); }
+  .botc-btn--danger { background: transparent; color: var(--botc-evil); border: 1px solid var(--botc-evil); }
+  .botc-actions { display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap; }
+  .botc-msg { font-size: 0.85em; color: var(--botc-muted); }
+  .botc-msg.is-error { color: var(--botc-evil); }
+  .botc-msg.is-ok { color: var(--botc-good); }
+  .botc-unlock { display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap; max-width: 32em; }
+  .botc-unlock input { flex: 1 1 12em; }
+  .botc-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1em; flex-wrap: wrap; margin-bottom: 0.8em; font-size: 0.85em; }
+
+  /* Searchable picker */
+  .botc-picker { position: relative; }
+  .botc-chips { display: flex; flex-wrap: wrap; gap: 0.35em; margin-bottom: 0.35em; }
+  .botc-chips:empty { display: none; }
+  .botc-chip { display: inline-flex; align-items: center; gap: 0.35em; background: var(--botc-bg); border: 1px solid var(--botc-border);
+               border-radius: 999px; padding: 0.15em 0.4em 0.15em 0.7em; font-size: 0.9em; }
+  .botc-chip__team { font-size: 0.75em; color: var(--botc-muted); }
+  .botc-chip select { width: auto; padding: 0.05em 0.3em; font-size: 0.8em; }
+  .botc-chip button { background: transparent; border: 0; color: var(--botc-muted); cursor: pointer; font-size: 1em; padding: 0 0.2em; line-height: 1; }
+  .botc-chip button:hover { color: var(--botc-evil); }
+  .botc-dd { position: absolute; z-index: 20; left: 0; right: 0; max-height: 16em; overflow-y: auto; margin: 0.2em 0 0; padding: 0.25em 0;
+             list-style: none; background: var(--botc-bg); border: 1px solid var(--botc-border); border-radius: 6px;
+             box-shadow: 0 6px 20px rgba(0,0,0,0.4); font-size: 0.9em; }
+  .botc-dd[hidden] { display: none; }
+  .botc-dd li { padding: 0.35em 0.7em; cursor: pointer; display: flex; justify-content: space-between; gap: 0.5em; }
+  .botc-dd li.is-active, .botc-dd li:hover { background: rgba(124,199,232,0.15); }
+  .botc-dd li.botc-dd__group { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--botc-muted);
+                                cursor: default; padding-top: 0.5em; }
+  .botc-dd li.botc-dd__group:hover { background: transparent; }
+  .botc-dd li.botc-dd__custom { color: var(--botc-accent); font-style: italic; }
+  .botc-dd__ed { color: var(--botc-muted); font-size: 0.8em; }
+  .botc-team-good { color: var(--botc-good); }
+  .botc-team-evil { color: var(--botc-evil); }
+</style>
+
+<div class="botc" id="botc">
+  <p class="botc-intro" style="font-size:0.9em;color:#8d95a5;margin:0;">
+    My Blood on the Clocktower record: games I've played and games I've run as Storyteller.
+  </p>
+
+  <div id="botc-status" class="botc-status" aria-live="polite">Loading games…</div>
+
+  <section id="botc-stats">
+    <h2>Overview</h2>
+    <div class="botc-cards" id="botc-cards"></div>
+  </section>
+
+  <section id="botc-charts">
+    <h2>Breakdowns</h2>
+    <div class="botc-charts" id="botc-charts-grid"></div>
+  </section>
+
+  <section id="botc-recent">
+    <h2>Games</h2>
+    <div class="botc-table-wrap">
+      <table id="botc-table">
+        <thead>
+          <tr>
+            <th>Date</th><th>Role</th><th>Script</th><th>Players</th><th>Character / Demon</th><th>Winner</th><th>Result</th>
+            <th class="botc-col-actions" hidden></th>
+          </tr>
+        </thead>
+        <tbody id="botc-table-body"></tbody>
+      </table>
+    </div>
+    <div class="botc-more"><button type="button" class="botc-btn botc-btn--ghost" id="botc-show-all" hidden>Show all games</button></div>
+  </section>
+
+  <section id="botc-admin">
+    <h2 id="botc-admin-title">Add a game</h2>
+
+    <div id="botc-locked">
+      <form id="botc-unlock-form" class="botc-unlock" autocomplete="off">
+        <input type="password" id="botc-passcode" placeholder="Passcode" autocomplete="current-password" required>
+        <button type="submit" class="botc-btn" id="botc-unlock-btn">Unlock</button>
+        <span class="botc-msg" id="botc-unlock-msg"></span>
+      </form>
+    </div>
+
+    <div id="botc-unlocked" hidden>
+      <div class="botc-toolbar">
+        <span id="botc-unlocked-msg" class="botc-msg">Unlocked.</span>
+        <button type="button" class="botc-btn botc-btn--ghost" id="botc-lock-btn">Lock</button>
+      </div>
+
+      <form id="botc-game-form" autocomplete="off" novalidate>
+        <input type="hidden" name="editingId" value="">
+
+        <fieldset>
+          <legend>Game</legend>
+          <div class="botc-grid">
+            <label class="botc-field"><span>Date</span><input type="date" name="date" required></label>
+            <div class="botc-field"><span>My role</span>
+              <div class="botc-radios">
+                <label><input type="radio" name="role" value="player" checked> Player</label>
+                <label><input type="radio" name="role" value="storyteller"> Storyteller</label>
+              </div>
+            </div>
+            <label class="botc-field"><span>Script</span>
+              <select name="scriptId">
+                <option value="tb">Trouble Brewing</option>
+                <option value="bmr">Bad Moon Rising</option>
+                <option value="snv">Sects &amp; Violets</option>
+                <option value="custom">Custom script…</option>
+              </select>
+            </label>
+            <label class="botc-field" id="botc-script-name-field" hidden><span>Custom script name</span>
+              <input type="text" name="scriptName" placeholder="e.g. Catfishing"></label>
+            <label class="botc-field"><span>Players (excl. travellers)</span><input type="number" name="playerCount" min="5" max="20" required></label>
+            <label class="botc-field"><span>Travellers</span><input type="number" name="travellerCount" min="0" max="10" value="0"></label>
+            <div class="botc-field"><span>Winner</span>
+              <div class="botc-radios">
+                <label><input type="radio" name="winner" value="good" required> Good</label>
+                <label><input type="radio" name="winner" value="evil"> Evil</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="botc-fs-player">
+          <legend>As a player</legend>
+          <div class="botc-grid">
+            <div class="botc-field"><span>Starting character</span><div class="botc-picker" data-picker="startingCharacter"></div></div>
+            <div class="botc-field">
+              <label class="botc-check"><input type="checkbox" name="sameFinal" checked> Ended as the same character</label>
+              <div id="botc-final-wrap" hidden><span>Final character</span><div class="botc-picker" data-picker="finalCharacter"></div></div>
+            </div>
+            <div class="botc-field"><span>Final alignment</span>
+              <div class="botc-radios">
+                <label><input type="radio" name="finalAlignment" value="good"> Good</label>
+                <label><input type="radio" name="finalAlignment" value="evil"> Evil</label>
+              </div>
+            </div>
+            <div class="botc-field"><span>At the end</span>
+              <label class="botc-check"><input type="checkbox" name="aliveAtEnd"> Alive at end</label>
+              <label class="botc-check"><input type="checkbox" name="wasExecuted"> Was executed</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset id="botc-fs-st" hidden disabled>
+          <legend>As Storyteller</legend>
+          <div class="botc-grid">
+            <div class="botc-field"><span>Demon(s) — starting demon first</span><div class="botc-picker" data-picker="demons"></div></div>
+            <div class="botc-field"><span>Minions</span><div class="botc-picker" data-picker="minions"></div></div>
+            <label class="botc-field"><span>Outsiders in play</span><input type="number" name="outsiderCount" min="0" max="10"></label>
+            <div class="botc-field"><span>Notable characters (optional)</span><div class="botc-picker" data-picker="notableCharacters"></div></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Notes</legend>
+          <label class="botc-field botc-field--wide"><span>Anything memorable</span><textarea name="notes"></textarea></label>
+        </fieldset>
+
+        <div class="botc-actions">
+          <button type="submit" class="botc-btn" id="botc-save-btn">Save game</button>
+          <button type="button" class="botc-btn botc-btn--ghost" id="botc-cancel-btn" hidden>Cancel edit</button>
+          <span class="botc-msg" id="botc-form-msg"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <p style="font-size:0.7em;color:#8d95a5;margin-top:3em;">
+    Character roster based on <a href="https://github.com/bra1n/townsquare">bra1n/townsquare</a> (MIT) and the
+    <a href="https://wiki.bloodontheclocktower.com/">BotC wiki</a>. Blood on the Clocktower is © The Pandemonium Institute.
+  </p>
+</div>
+
+<script src="{{ base_path }}/assets/js/botc.js" defer></script>
