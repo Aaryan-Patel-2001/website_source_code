@@ -57,7 +57,7 @@ yandex_site_verification:
 
 # Social Sharing
 twitter:
-  username: &twitter "AaryanMPatel"
+  username:
 facebook:
   username:
   app_id:
@@ -82,11 +82,11 @@ author:
   # pronouns: "He/Him"
   avatar: "profile.png"
   bio: "PhD Student, University of Wisconsin-Madison"
-  office: "1210 W Dayton St"
+  office: "Morgridge Hall"
   # location: "Madison, WI"
   # employer: "UW-Madison"
   # pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"
-  # googlescholar    : "http://yourfullgooglescholarurl.com"
+  googlescholar    : "https://scholar.google.com/citations?user=G2kAZWgAAAAJ&hl=en"
   email: "patelaaryan@cs.wisc.edu"
   researchgate: # example: "https://www.researchgate.net/profile/yourprofile"
   uri:
@@ -109,7 +109,6 @@ author:
   stackoverflow: # http://stackoverflow.com/users/123456/username
   steam:
   tumblr:
-  twitter: "AaryanMPatel"
   vine:
   weibo:
   xing:
