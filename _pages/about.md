@@ -14,17 +14,13 @@ Hello! I’m Aaryan (Pronouns: He/Him), a Computer Science Ph.D. student at the 
 {: .notice--info}
 
 ## Research
-I work at the intersection of security & privacy, programming languages, and program analysis. My research uses these techniques to check human-facing security and privacy claims, such as commit messages and privacy labels, against what the code actually does.
+My research is in areas of **security**, **privacy**, **programming languages**, and **program analysis**. I build tools that check whether software does what it claims to do. Apps and code changes come with human-written claims, like a privacy label saying an app doesn't share your location, or a commit message saying a change only fixes a typo, and nothing guarantees those claims are true. My research combines formal method and AI (LLMs) to catch the cases where they aren't.
 
-### Current projects
+- **Vulcan: AI code reviewer:** an LLM agent that flags code changes that don't match their description or that introduce security vulnerabilities. It is under review for adoption by the open-source [gem5](https://github.com/gem5/gem5) project.
+- **FDAVerif: Privacy label verifier:** a compiler add-on that checks the privacy labels of Android apps on Google Play against what the app's code actually does with user data.
+- **Verified differential privacy:** a programming language that automatically proves code protects individuals' data in published statistics. _Finalist, ACM PLDI Student Research Competition 2023._
 
-**Vulcan: agentic LLM review of code changes.** Commit messages that misrepresent their changes can hide bugs and security regressions. Vulcan is an agentic LLM pull-request reviewer that flags such commits as well as newly introduced vulnerabilities. It substantially outperforms naive prompting on a benchmark of commits from the [gem5](https://github.com/gem5/gem5) architecture simulator, and its GitHub Actions workflow is under review for adoption by gem5.
-
-**FDAVerif: verifying Android privacy labels.** Play Store "data safety" (DSS) labels are self-reported by developers. FDAVerif is a security type system that attaches to the Java compiler that treats these labels as information flow policies and checks them against an app's source code at compile time. We represented Play Store DSS labels in a mathematical structure required for using static type-based information flow control without losing their underlying meaning. We ran our tool on real open-source Android apps. 
-
-### Past work
-- **Verified differential privacy** (honors thesis, Penn State, with Prof. Danfeng Zhang): a language and type system that statically verifies approximate differential privacy for programs using Gaussian noise, reducing them to deterministic programs checkable by off-the-shelf verifiers like Dafny or CPAChecker. _Finalist, ACM PLDI Student Research Competition 2023._
-- **LLMs for program synthesis** (independent study with Prof. Loris D'Antoni): explored grammar-constrained decoding, which constrains LLM output to a context-free grammar.
+Read more about each project in more technical detail on my [research page]({{ site.baseurl }}/research/).
 
 ## Service 
 
